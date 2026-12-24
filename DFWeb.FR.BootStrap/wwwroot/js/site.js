@@ -46,3 +46,4 @@
         const field = document.getElementById(fieldName);
         return field ? field.value : null;
     } 
+if (typeof module !== 'undefined') module.exports = { postData, getSectionValue, getFieldValue };

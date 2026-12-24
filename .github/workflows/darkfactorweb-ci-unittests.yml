@@ -45,6 +45,17 @@ jobs:
       - name: Run frontend unit tests
         run: dotnet test DFWeb.FR.Tests/DFWeb.FR.Tests.csproj --configuration Release --no-restore --collect:"XPlat Code Coverage" --settings coverlet.runsettings --results-directory TestResults/fr
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: DFWeb.FR.Tests/js/package-lock.json
+
+      - name: Run JavaScript unit tests
+        working-directory: DFWeb.FR.Tests/js
+        run: npm ci && npm test -- --coverage
+
       - name: Generate coverage report
         if: always()
         working-directory: .config/coverage
