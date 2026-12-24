@@ -26,3 +26,9 @@ appsettings.acceptance*.json
 # Automated tests output    #
 # ========================= #
 test-results.txt
+
+# Coverage
+TestResults/
+CoverageReport/
+node_modules/
+DFWeb.FR.Tests/js/coverage/

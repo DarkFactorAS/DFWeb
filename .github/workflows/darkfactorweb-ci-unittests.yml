@@ -16,7 +16,7 @@ jobs:
     runs-on:  ${{ vars.ACTION_RUNNER_LABEL != '' && vars.ACTION_RUNNER_LABEL || 'ubuntu-latest' }}
 
     # Timeout for the job
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - uses: actions/checkout@v6
@@ -35,8 +35,24 @@ jobs:
       - name: Restore frontend unit tests
         run: dotnet restore DFWeb.FR.Tests/DFWeb.FR.Tests.csproj --configfile DFWeb.BE/NuGet.config
 
+      - name: Restore dotnet tools
+        run: dotnet tool restore
+
       - name: Run backend unit tests
-        run: dotnet test DFWeb.BE.Tests/DFWeb.BE.Tests.csproj --configuration Release --no-restore
+        run: dotnet test DFWeb.BE.Tests/DFWeb.BE.Tests.csproj --configuration Release --no-restore --collect:"XPlat Code Coverage" --settings coverlet.runsettings --results-directory TestResults/be
 
       - name: Run frontend unit tests
-        run: dotnet test DFWeb.FR.Tests/DFWeb.FR.Tests.csproj --configuration Release --no-restore
+        run: dotnet test DFWeb.FR.Tests/DFWeb.FR.Tests.csproj --configuration Release --no-restore --collect:"XPlat Code Coverage" --settings coverlet.runsettings --results-directory TestResults/fr
+
+      - name: Generate coverage report
+        if: always()
+        run: |
+          dotnet reportgenerator -reports:"TestResults/**/coverage.cobertura.xml;DFWeb.FR.Tests/js/coverage/cobertura-coverage.xml" -targetdir:CoverageReport -reporttypes:"MarkdownSummaryGithub;HtmlInline;Cobertura"
+          cat CoverageReport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: CoverageReport
