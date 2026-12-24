@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <DefaultItemExcludes>$(DefaultItemExcludes);js/node_modules/**;js/coverage/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
