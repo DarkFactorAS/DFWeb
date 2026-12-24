@@ -6,7 +6,7 @@
         <Configuration>
           <Format>cobertura</Format>
           <ExcludeByFile>**/DFWeb.BE/Repository/*.cs,**/DFWeb.FR.BootStrap/Program.cs,**/DFWeb.BE/DFWebBELibrary.cs</ExcludeByFile>
-          <Exclude>[*.Tests]*,[DFAutomatedTests]*,[DFWeb.FR.BootStrap]AspNetCoreGeneratedDocument.*</Exclude>
+          <Exclude>[*.Tests]*,[DFAutomatedTests]*,[DFWeb.FR.BootStrap]AspNetCoreGeneratedDocument.*,[DFWeb.FR.BootStrap]DarkFactorCoreNet.Pages.*Pages_*</Exclude>
           <Include>[DFWeb.BE]*,[DFWeb.FR.BootStrap]*,[DFWeb.FR.Shared]*</Include>
         </Configuration>
       </DataCollector>
