@@ -36,6 +36,7 @@ jobs:
         run: dotnet restore DFWeb.FR.Tests/DFWeb.FR.Tests.csproj --configfile DFWeb.BE/NuGet.config
 
       - name: Restore dotnet tools
+        working-directory: .config/coverage
         run: dotnet tool restore
 
       - name: Run backend unit tests
@@ -46,9 +47,10 @@ jobs:
 
       - name: Generate coverage report
         if: always()
+        working-directory: .config/coverage
         run: |
-          dotnet reportgenerator -reports:"TestResults/**/coverage.cobertura.xml;DFWeb.FR.Tests/js/coverage/cobertura-coverage.xml" -targetdir:CoverageReport -reporttypes:"MarkdownSummaryGithub;HtmlInline;Cobertura"
-          cat CoverageReport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
+          dotnet reportgenerator -reports:"../../TestResults/**/coverage.cobertura.xml;../../DFWeb.FR.Tests/js/coverage/cobertura-coverage.xml" -targetdir:../../CoverageReport -reporttypes:"MarkdownSummaryGithub;HtmlInline;Cobertura"
+          cat ../../CoverageReport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY
 
       - name: Upload coverage report
         if: always()
