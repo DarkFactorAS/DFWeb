@@ -24,5 +24,6 @@
 
   <ItemGroup>
     <ProjectReference Include="../DFWeb.FR.BootStrap/DFWeb.FR.BootStrap.csproj" />
+    <ProjectReference Include="../DFWeb.FR.Shared/DFWeb.FR.Shared.csproj" />
   </ItemGroup>
 </Project>
