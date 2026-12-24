@@ -26,3 +26,12 @@ appsettings.acceptance*.json
 # Automated tests output    #
 # ========================= #
 test-results.txt
+
+# Coverage
+TestResults/
+CoverageReport/
+node_modules/
+DFWeb.FR.Tests/js/coverage/
+
+# JS tests lockfile must be committed
+!DFWeb.FR.Tests/js/package-lock.json

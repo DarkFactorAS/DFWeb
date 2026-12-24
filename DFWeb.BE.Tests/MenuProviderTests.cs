@@ -56,6 +56,49 @@ public class MenuProviderTests
         Assert.Equal(0, draftRoot.Width);
     }
 
+    [Fact]
+    public void GetDefaultId_EmptyMenu_ReturnsZero()
+    {
+        var provider = new MenuProvider(new FakeMenuRepository(new List<MenuItem>()));
+
+        Assert.Equal(0, provider.GetDefaultId());
+    }
+
+    [Fact]
+    public void GetDefaultId_NullMenu_ReturnsZero()
+    {
+        var provider = new MenuProvider(new FakeMenuRepository(null!));
+
+        Assert.Equal(0, provider.GetDefaultId());
+    }
+
+    [Fact]
+    public void GetTree_UnknownOrZeroId_SkipsMissingItems()
+    {
+        var provider = new MenuProvider(new FakeMenuRepository(CreateMenuItems()));
+
+        Assert.Empty(provider.GetTree(0));
+        Assert.Empty(provider.GetTree(99));
+    }
+
+    [Fact]
+    public void SelectItem_SelectedRootAndDraftSubItems_GetExpectedClasses()
+    {
+        var items = new List<MenuItem>
+        {
+            new MenuItem { ID = 1, ParentID = 0, Name = "Root", IsPublished = true },
+            new MenuItem { ID = 2, ParentID = 1, Name = "Draft sub", IsPublished = false },
+            new MenuItem { ID = 3, ParentID = 1, Name = "Pub sub", IsPublished = true }
+        };
+        var provider = new MenuProvider(new FakeMenuRepository(items));
+
+        var visible = provider.SelectItem(1);
+
+        Assert.Equal(MenuItem.CLASS_SELECTED, visible[0].MenuClass);
+        Assert.Equal(MenuItem.CLASS_DRAFTSUBMENU, visible[1].MenuClass);
+        Assert.Equal(MenuItem.CLASS_SUBMENU, visible[2].MenuClass);
+    }
+
     private static List<MenuItem> CreateMenuItems()
     {
         return
